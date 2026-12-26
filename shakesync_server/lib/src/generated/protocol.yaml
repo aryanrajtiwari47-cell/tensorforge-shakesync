@@ -1,0 +1,24 @@
+emailIdp:
+  - startOtpLogin:
+  - verifyOtpLoginCode:
+  - finishOtpLogin:
+  - finishOtpRegistration:
+  - login:
+  - startRegistration:
+  - verifyRegistrationCode:
+  - finishRegistration:
+  - startPasswordReset:
+  - verifyPasswordResetCode:
+  - finishPasswordReset:
+  - hasAccount:
+jwtRefresh:
+  - refreshAccessToken:
+shakeSync:
+  - createRoom:
+  - joinRoom:
+  - startMatch:
+  - registerShake:
+  - watchRoom:
+  - getLeaderboard:
+greeting:
+  - hello:

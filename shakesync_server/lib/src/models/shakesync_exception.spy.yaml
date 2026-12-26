@@ -1,0 +1,7 @@
+### Serializable domain error surfaced cleanly to ShakeSync clients.
+exception: ShakeSyncException
+fields:
+  ### Short machine-readable error code.
+  code: String
+  ### Clear user-facing error message.
+  message: String

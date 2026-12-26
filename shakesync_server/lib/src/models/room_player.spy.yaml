@@ -1,0 +1,20 @@
+### A player joined into a ShakeSync game room.
+class: RoomPlayer
+table: room_player
+fields:
+  ### The 4-digit room code this player belongs to.
+  roomCode: String
+  ### Display nickname chosen by the player.
+  nickname: String
+  ### Accumulated shake score during the match.
+  score: int, default=0
+  ### Whether this player created the room.
+  isHost: bool, default=false
+  ### UTC timestamp when the player joined.
+  joinedAt: DateTime, default=now
+indexes:
+  room_player_room_code_idx:
+    fields: roomCode
+  room_player_room_nickname_idx:
+    fields: roomCode, nickname
+    unique: true

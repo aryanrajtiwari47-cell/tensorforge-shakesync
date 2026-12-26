@@ -1,0 +1,15 @@
+### Real-time room state snapshot broadcast to connected clients.
+class: MatchEvent
+fields:
+  ### The 4-digit room code this event describes.
+  roomCode: String
+  ### Current room status: waiting, live, or ended.
+  status: String
+  ### Server-authoritative seconds remaining in the match.
+  remainingSeconds: int
+  ### Current player standings sorted by score descending.
+  players: List<RoomPlayer>
+  ### Winning player nickname (or tie summary) once the match ends.
+  winnerNickname: String?
+  ### Winning score once the match ends.
+  winnerScore: int?

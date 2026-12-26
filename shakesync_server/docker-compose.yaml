@@ -1,0 +1,44 @@
+services:
+  # Development services
+  postgres:
+    image: ghcr.io/serverpod/postgres:16
+    ports:
+      - "8090:5432"
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_DB: shakesync
+      POSTGRES_PASSWORD: "X_taTbYDJ0yVt3oFdaLt5Olp58X_LnEP"
+    volumes:
+      - shakesync_data:/var/lib/postgresql/data
+
+  redis:
+    image: redis:6.2.6
+    ports:
+      - "8091:6379"
+    command: redis-server --requirepass "yVGO8wRLc9OJ6DNyH8TcxyhC_evSN_op"
+    environment:
+      - REDIS_REPLICATION_MODE=master
+
+  # Test services
+  postgres_test:
+    image: ghcr.io/serverpod/postgres:16
+    ports:
+      - "9090:5432"
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_DB: shakesync_test
+      POSTGRES_PASSWORD: "1GR1GQy-oF7dYEwJSaJ8oRc6RIGDn6F1"
+    volumes:
+      - shakesync_test_data:/var/lib/postgresql/data
+
+  redis_test:
+    image: redis:6.2.6
+    ports:
+      - "9091:6379"
+    command: redis-server --requirepass "h-IZPwk4iqKGp3kRn76X_YDhs-H52C2m"
+    environment:
+      - REDIS_REPLICATION_MODE=master
+
+volumes:
+  shakesync_data:
+  shakesync_test_data:

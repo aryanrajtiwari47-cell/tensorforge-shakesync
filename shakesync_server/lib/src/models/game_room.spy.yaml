@@ -1,0 +1,28 @@
+### A ShakeSync game room stored in PostgreSQL.
+class: GameRoom
+table: game_room
+fields:
+  ### Unique 4-digit join code for the room.
+  code: String
+  ### Current match lifecycle status: waiting, live, or ended.
+  status: String, default='waiting'
+  ### Nickname of the player who created the room.
+  hostNickname: String
+  ### Match duration in seconds.
+  durationSeconds: int, default=20
+  ### UTC timestamp when the match started.
+  startedAt: DateTime?
+  ### UTC timestamp when the match ended.
+  endedAt: DateTime?
+  ### Winning player nickname (or tie summary) after match ends.
+  winnerNickname: String?
+  ### Highest score recorded when the match ended.
+  winnerScore: int?
+  ### UTC timestamp when the room was created.
+  createdAt: DateTime, default=now
+indexes:
+  game_room_code_unique_idx:
+    fields: code
+    unique: true
+  game_room_status_idx:
+    fields: status
